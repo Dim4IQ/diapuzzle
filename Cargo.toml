@@ -1,0 +1,14 @@
+[package]
+name = "diapuzzle"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+console_error_panic_hook = "0.1.7"
+js-sys = "0.3.107"
+thiserror = "2.0.21"
+wasm-bindgen = "0.2.130"
+web-sys = { version = "0.3.107", features = ["Window", "Document", "Element", "EventTarget", "HtmlElement", "HtmlButtonElement", "HtmlCanvasElement", "CanvasRenderingContext2d", "MouseEvent", "Node", "DomRect", "console"] }

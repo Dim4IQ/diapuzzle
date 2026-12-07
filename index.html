@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Diamond Puzzle</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #eee;
+            min-height: 100vh;
+            padding: 15px;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .game-wrapper {
+            flex: 2;
+            min-width: 250px;
+            background: #0f3460;
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,.4);
+        }
+
+        h1 { color: #e94560; font-size: 1.5rem; margin-bottom: 12px; text-align: center; }
+
+        /* rendered aspect ratio matches canvas attr 600x720; hit-test rescales rect anyway */
+        canvas {
+            display: block;
+            margin: 0 auto;
+            width: 100%;
+            height: auto;
+            max-width: 600px;
+            aspect-ratio: 600 / 720;
+            border: 2px solid #e94560;
+            border-radius: 10px;
+            background: #222;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .control-panel {
+            flex: 1;
+            min-width: 240px;
+            background: rgba(15,52,96,.92);
+            border-radius: 15px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .button-group { display: flex; flex-direction: column; gap: 8px; }
+
+        button {
+            padding: 9px 12px;
+            border: none;
+            border-radius: 7px;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            background: linear-gradient(135deg,#533483,#3b1f6e);
+        }
+        button:hover { filter: brightness(1.08); }
+        button:disabled { opacity: .45; cursor: not-allowed; }
+
+        .status-item {
+            border-top: 1px solid rgba(255,255,255,.1);
+            padding-top: 10px;
+            color: #ccc;
+            line-height: 1.4;
+        }
+        #game-status { color: #e94560; }
+
+        .rules { color: #aaa; font-size: .85rem; line-height: 1.45; }
+    </style>
+</head>
+<body>
+<main>
+    <section class="game-wrapper">
+        <h1>💎 Diamond Puzzle</h1>
+        <canvas id="game-canvas" width="600" height="720" aria-label="Diamond Puzzle"></canvas>
+    </section>
+
+    <aside class="control-panel">
+        <div class="button-group">
+            <button id="clear" type="button">🗑 Очистить</button>
+            <button id="random" type="button">🎲 Перемешать</button>
+            <button id="reset-start" type="button">↺ Начальная позиция</button>
+        </div>
+        <div class="status-item"><span id="game-status" aria-live="polite">matches</span></div>
+        <div class="rules">
+            Клик по камню — выделить. Клик по пустой клетке — переместить.<br>
+            Камень можно положить только на пустую клетку <strong>своего цвета</strong>.<br>
+            Зафиксированные камни обведены зелёным. Буфер внизу — временные ячейки.
+        </div>
+    </aside>
+</main>
+</body>
+</html>
